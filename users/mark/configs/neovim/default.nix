@@ -11,7 +11,7 @@ in {
     {
       home.persistDirs = ["${config.xdg.dataHome}/nvim/lazy"];
       programs.neovim = {
-        enable = true;
+        enable = false;
         defaultEditor = true;
         extraLuaConfig = "require(\"config.lazy\")";
         viAlias = true;

@@ -9,6 +9,7 @@
   inherit (self.lib.attrsets) attrByPath mapToAttrs setAttrByPath;
   configKey = [domain "boot" "ssh-decrypt"];
   cfg = attrByPath configKey {} config;
+  interface = config.${domain}.networking.nat.externalInterface;
 in {
   options = setAttrByPath configKey {
     enable = mkOption {
@@ -94,15 +95,22 @@ in {
     }
     (mkIf (cfg.enable && !cfg.secretsOnly) {
       boot.initrd = {
-        # This is stage 1 boot so we don't have any fancy way to be sure the network interface is
-        # ready yet, so just inject a small delay to reduce issues.
-        preLVMCommands = "sleep 1";
         network = {
           enable = true;
           ssh = {
-            inherit (cfg) enable port hostKeys authorizedKeys;
+            inherit (cfg) enable port hostKeys;
+            authorizedKeys = map (k: "command=\"systemctl default\" ${k}") cfg.authorizedKeys;
           };
-          postCommands = cfg.command;
+        };
+        systemd.network = {
+          enable = true;
+          networks."10-${interface}" = {
+            matchConfig.Name = interface;
+            networkConfig.DHCP = "ipv4";
+            # Wait until network interfaces have a routable address
+            # https://wiki.archlinux.org/title/Systemd-networkd
+            linkConfig.RequiredForOnline = "routable";
+          };
         };
       };
     })

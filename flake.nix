@@ -3,7 +3,7 @@
 
   inputs = {
     agenix.url = "github:ryantm/agenix";
-    caps2superesc.url = "git+ssh://git@github.com/mcwhitfield/caps2superesc";
+    # caps2superesc.url = "git+ssh://git@github.com/mcwhitfield/caps2superesc";
     disko.url = "github:nix-community/disko";
     flakeParts.url = "github:hercules-ci/flake-parts";
     fps.url = "github:wamserma/flake-programs-sqlite";
@@ -19,7 +19,7 @@
     wezterm.url = "github:wez/wezterm?submodules=1";
 
     agenix.inputs.nixpkgs.follows = "nixpkgs";
-    caps2superesc.inputs.nixpkgs.follows = "nixpkgs";
+    # caps2superesc.inputs.nixpkgs.follows = "nixpkgs";
     disko.inputs.nixpkgs.follows = "nixpkgs";
     fps.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";

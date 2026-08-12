@@ -9,6 +9,9 @@
       node = 0;
     };
     services.vaultwarden.enable = true;
-    users.mark.enable = true;
+    users.mark = {
+      enable = true;
+      enableHomeManager = false;
+    };
   };
 }
