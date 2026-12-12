@@ -29,7 +29,15 @@ in {
     ${domain} = {
       networking.wifi.enable = true;
     };
-    environment.systemPackages = with pkgs; [pulseaudio libsForQt5.kmix pasystray google-drive-ocamlfuse texliveFull texmaker];
+    environment.systemPackages = with pkgs; [
+      pulseaudio
+      # libsForQt5.kmix
+      pasystray
+      google-drive-ocamlfuse
+      texliveFull
+      texmaker
+      antigravity-cli
+    ];
     hardware.pulseaudio.enable = false;
     programs.zoom-us.enable = true;
     security.rtkit.enable = true;

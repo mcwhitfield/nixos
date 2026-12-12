@@ -32,7 +32,7 @@ in {
     };
     port = mkOption {
       type = types.port;
-      default = 8222;
+      default = 8000;
       readOnly = true;
       description = "Port on which the Vaultwarden server listens.";
     };

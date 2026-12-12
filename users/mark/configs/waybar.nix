@@ -2,13 +2,13 @@
   self,
   domain,
   osConfig,
-  tokyonight,
+  # tokyonight,
   ...
 }: {
   config = self.lib.mkIf (osConfig.${domain}.workstation.enable) {
     programs.waybar = {
       enable = true;
-      style = builtins.readFile "${tokyonight}/.config/waybar/style.css";
+      # style = builtins.readFile "${tokyonight}/.config/waybar/style.css";
       systemd.enable = true;
       settings.topBar = {
         layer = "top";

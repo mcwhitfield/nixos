@@ -8,11 +8,12 @@ $(hosts): %: .update-git-%
 	nixos-rebuild \
 		--target-host $@ \
 		--flake .#$@ \
-		--use-remote-sudo \
+		--elevate=sudo \
+		--ask-elevate-password \
 		switch
 
 .update-git-%: .build-%
-	git commit; git push
+	git commit; git push || true
 
 .build-%:
 	git add .

@@ -58,7 +58,7 @@ in {
     hostKeys = mkOption {
       type = types.listOf types.str;
       default = let
-        key = algo: "/etc/ssh/ssh-host-${config.networking.hostName}-initrd_${algo}";
+        key = algo: "/etc/ssh/ssh-host-${config.networking.hostName}-initrd-${algo}";
       in [(key "rsa") (key "ed25519")];
       description = ''
         Synonym of boot.initrd.network.ssh.hostKeys with better defaults.
@@ -99,6 +99,7 @@ in {
           enable = true;
           ssh = {
             inherit (cfg) enable port hostKeys;
+            # hostKeys = ["/etc/ssh/ssh_host_rsa_key"];
             authorizedKeys = map (k: "command=\"systemctl default\" ${k}") cfg.authorizedKeys;
           };
         };

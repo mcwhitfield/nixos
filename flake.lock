@@ -762,7 +762,6 @@
         "nixosHardware": "nixosHardware",
         "nixpkgs": "nixpkgs_3",
         "nur": "nur",
-        "tokyonight": "tokyonight",
         "wezterm": "wezterm"
       }
     },
@@ -808,22 +807,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default-linux",
-        "type": "github"
-      }
-    },
-    "tokyonight": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1754558244,
-        "narHash": "sha256-odxapH+iqszhqmhubEnh5fmuGGpUs3u6TaTH0l3v4XI=",
-        "owner": "stronk-dev",
-        "repo": "Tokyo-Night-Linux",
-        "rev": "11ae4614f79637033ab5f948554e316a810e1025",
-        "type": "github"
-      },
-      "original": {
-        "owner": "stronk-dev",
-        "repo": "Tokyo-Night-Linux",
         "type": "github"
       }
     },
