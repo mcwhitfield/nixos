@@ -1,6 +1,7 @@
 {
   self,
   config,
+  pkgs,
   fps,
   ...
 }: let
@@ -18,11 +19,15 @@ in {
     # https://discourse.nixos.org/t/how-to-specify-programs-sqlite-for-command-not-found-from-flakes/22722
     fps.nixosModules.programs-sqlite
   ];
+  home.packages = [pkgs.hyfetch];
   programs.carapace.enable = true;
   programs.command-not-found.enable = true;
   programs.fish = {
     enable = true;
-    interactiveShellInit = envVars;
+    interactiveShellInit = ''
+      ${envVars}
+      neowofetch
+    '';
     shellAliases = {
       hms = "home-manager switch";
       nhs = "home-manager switch";
@@ -56,6 +61,17 @@ in {
         wraps = "nix develop";
         body = ''
           cd (flake_path $flake) && nix develop -c fish
+        '';
+      };
+      unlock = {
+        argumentNames = ["host"];
+        description = ''
+          Unlock the disk of the specified host (with ssh-decrypt module enabled) to complete the
+          boot process remotely.
+        '';
+        wraps = "ssh";
+        body = ''
+          ssh -p 2222 root@$host
         '';
       };
     };

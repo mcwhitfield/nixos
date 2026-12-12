@@ -7,7 +7,6 @@
 }: {
   config = self.lib.mkIf (osConfig.${domain}.workstation.enable) {
     home.packages = with pkgs; [
-      drawio
       ffmpegthumbnailer
       fontforge-gtk
       gnutar
@@ -17,7 +16,7 @@
       mediainfo
       poppler_utils
       ranger
-      transmission-gtk
+      transmission_3-gtk
       w3m
     ];
   };

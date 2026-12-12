@@ -29,10 +29,34 @@ in {
     ${domain} = {
       networking.wifi.enable = true;
     };
-    environment.systemPackages = with pkgs; [pulseaudio];
+    environment.systemPackages = with pkgs; [
+      pulseaudio
+      # libsForQt5.kmix
+      pasystray
+      google-drive-ocamlfuse
+      texliveFull
+      texmaker
+      antigravity-cli
+    ];
     hardware.pulseaudio.enable = false;
+    programs.zoom-us.enable = true;
     security.rtkit.enable = true;
+    security.pam.loginLimits = [
+      {
+        domain = "*";
+        type = "hard";
+        item = "nofile";
+        value = "1048576";
+      }
+      {
+        domain = "*";
+        type = "soft";
+        item = "nofile";
+        value = "1048576";
+      }
+    ];
     services = {
+      displayManager.defaultSession = cfg.defaultSession;
       pipewire = {
         enable = true;
         alsa.enable = true;
@@ -42,11 +66,11 @@ in {
       printing.enable = true;
       xserver = {
         enable = true;
-        layout = "us";
-        xkbVariant = "";
-        displayManager.defaultSession = cfg.defaultSession;
+        xkb = {
+          variant = "";
+          layout = "us";
+        };
       };
     };
-    sound.enable = true;
   };
 }

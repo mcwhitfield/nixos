@@ -36,15 +36,16 @@ in {
         ranger
       ];
       persistDirs = with config.xdg; [
+        "${homeDir}/.factorio"
         "${homeDir}/.gnupg"
         "${homeDir}/.ssh"
         "${dataHome}/keyrings"
+        "${dataHome}/Steam" # TODO: sux
         "${configHome}/heroic"
       ];
     };
     programs = {
       lsd.enable = true;
-      lsd.enableAliases = true;
     };
     systemd.user.startServices = true;
   };

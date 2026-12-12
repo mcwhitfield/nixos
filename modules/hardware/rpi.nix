@@ -46,6 +46,7 @@ in {
   };
 
   config = mkIf (cfg.enable) {
+    boot.kernel.sysctl."vm.mmap_rnd_bits" = 18;
     nixpkgs.hostPlatform = "aarch64-linux";
 
     ${domain} = {

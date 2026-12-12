@@ -25,27 +25,28 @@ in {
       gnome.excludePackages = with pkgs; [
         gnome-photos
         gnome-tour
-        gnome.cheese
-        gnome.gnome-music
-        gnome.gnome-terminal
+        cheese
+        gnome-music
+        gnome-terminal
         gedit
-        gnome.epiphany
-        gnome.geary
-        gnome.evince
-        gnome.gnome-characters
-        gnome.totem
-        gnome.tali
-        gnome.iagno
-        gnome.hitori
-        gnome.atomix
+        epiphany
+        geary
+        evince
+        gnome-characters
+        totem
+        tali
+        iagno
+        hitori
+        atomix
       ];
 
       systemPackages = with pkgs; [
-        gnome.adwaita-icon-theme
-        gnome.gnome-tweaks
+        adwaita-icon-theme
+        gnome-tweaks
       ];
     };
 
+    services.gnome.gcr-ssh-agent.enable = false;
     services.xserver.desktopManager.gnome.enable = true;
   };
 }

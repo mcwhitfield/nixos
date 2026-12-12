@@ -9,8 +9,9 @@ inputs @ {
   inherit (self.lib.attrsets) attrByPath mapAttrs mapAttrsToList recursiveUpdate setAttrByPath;
   inherit (self.lib.lists) findFirstIndex;
   configKey = [domain "containers"];
+  persistMounts = config.${domain}.persist.mounts;
   cfg = attrByPath configKey {} config;
-  persistRoot = name: "${config.${domain}.persist.mounts.root}/containers/${name}";
+  persistRoot = name: "${persistMounts.containers}/${name}";
 in {
   options = setAttrByPath configKey (mkOption {
     default = {};
@@ -41,7 +42,6 @@ in {
         };
         finalConfig.config.imports = self.lib.flatten [
           (attrValues self.nixosModules)
-          self.lib.flakes.userModules
           {${domain}.hardware.nixos-container.enable = true;}
           submodule.config
         ];

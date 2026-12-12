@@ -5,10 +5,11 @@
   ...
 }: let
   inherit (builtins) baseNameOf;
-  inherit (self.lib) mkIf mkOption types;
+  inherit (self.lib) mkIf mkMerge mkOption types;
   inherit (self.lib.attrsets) attrByPath mapToAttrs setAttrByPath;
   configKey = [domain "boot" "ssh-decrypt"];
   cfg = attrByPath configKey {} config;
+  interface = config.${domain}.networking.nat.externalInterface;
 in {
   options = setAttrByPath configKey {
     enable = mkOption {
@@ -16,6 +17,14 @@ in {
       default = !(config.${domain}.workstation.enable || config.boot.isContainer);
       description = ''
         Ship an SSH daemon in the initramfs to allow remote decryption of boot drives.
+      '';
+    };
+    secretsOnly = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''
+        Attempt a workaround for https://github.com/ryantm/agenix/issues/193. When changing
+        keys, build once with this enabled, then disable.
       '';
     };
     port = mkOption {
@@ -70,30 +79,41 @@ in {
     };
   };
 
-  config = mkIf (cfg.enable) {
-    ${domain}.persist.files = cfg.hostKeys ++ (map (key: "${key}.pub") cfg.hostKeys);
-    age.secrets = let
-      mkSecret = path: {
-        name = baseNameOf path;
-        value = {
-          path = path;
-          file = self.secrets.${baseNameOf path};
-          symlink = false;
+  config = mkIf (cfg.enable) (mkMerge [
+    {
+      age.secrets = let
+        mkSecret = path: {
+          name = baseNameOf path;
+          value = {
+            path = path;
+            file = self.secrets.${baseNameOf path};
+            symlink = false;
+          };
+        };
+      in
+        mapToAttrs mkSecret cfg.hostKeys;
+    }
+    (mkIf (cfg.enable && !cfg.secretsOnly) {
+      boot.initrd = {
+        network = {
+          enable = true;
+          ssh = {
+            inherit (cfg) enable port hostKeys;
+            # hostKeys = ["/etc/ssh/ssh_host_rsa_key"];
+            authorizedKeys = map (k: "command=\"systemctl default\" ${k}") cfg.authorizedKeys;
+          };
+        };
+        systemd.network = {
+          enable = true;
+          networks."10-${interface}" = {
+            matchConfig.Name = interface;
+            networkConfig.DHCP = "ipv4";
+            # Wait until network interfaces have a routable address
+            # https://wiki.archlinux.org/title/Systemd-networkd
+            linkConfig.RequiredForOnline = "routable";
+          };
         };
       };
-    in
-      mapToAttrs mkSecret cfg.hostKeys;
-    boot.initrd = {
-      # This is stage 1 boot so we don't have any fancy way to be sure the network interface is
-      # ready yet, so just inject a small delay to reduce issues.
-      preLVMCommands = "sleep 1";
-      network = {
-        enable = true;
-        ssh = {
-          inherit (cfg) enable port hostKeys authorizedKeys;
-        };
-        postCommands = cfg.command;
-      };
-    };
-  };
+    })
+  ]);
 }
