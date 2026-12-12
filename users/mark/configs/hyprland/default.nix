@@ -4,7 +4,6 @@
   config,
   osConfig,
   pkgs,
-  hyprland,
   # tokyonight,
   ...
 }: let
@@ -12,9 +11,6 @@
   inherit (self.lib.flakes) runtimePath;
   inherit (self.lib.lists) flatten;
 in {
-  imports = [
-    hyprland.homeManagerModules.default
-  ];
   config = self.lib.mkIf (osConfig.${domain}.workstation.enable) {
     gtk = {
       enable = true;
@@ -47,21 +43,18 @@ in {
     };
     wayland.windowManager.hyprland = {
       enable = true;
-      configType = "hyprlang";
+      package = null;
+      portalPackage = null;
+      configType = "lua";
       systemd.enable = true;
       xwayland.enable = true;
-      extraConfig = ''
-        source=base.conf
-        input {
-          kb_options = ${concatStringsSep "," config.home.keyboard.options}
-        }
-      '';
+      extraLuaFiles.base.content = runtimePath config ./base.lua;
+      settings.config.input.kb_options = concatStringsSep "," config.home.keyboard.options;
     };
 
     xdg.configFile = {
       # "gtk-3.0".source = "${tokyonight}/.config/gtk-3.0";
       # "wofi".source = "${tokyonight}/.config/wofi";
-      "hypr/base.conf".source = runtimePath config ./base.conf;
     };
   };
 }

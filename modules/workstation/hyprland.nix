@@ -2,7 +2,6 @@
   self,
   config,
   domain,
-  hyprland,
   ...
 }: let
   inherit (self.lib) mkIf mkOption types;
@@ -10,9 +9,6 @@
   configKey = [domain "workstation" "hyprland"];
   cfg = attrByPath configKey {} config;
 in {
-  imports = [
-    hyprland.nixosModules.default
-  ];
 
   options = setAttrByPath configKey {
     enable = mkOption {

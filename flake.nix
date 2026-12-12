@@ -8,25 +8,21 @@
     flakeParts.url = "github:hercules-ci/flake-parts";
     fps.url = "github:wamserma/flake-programs-sqlite";
     home-manager.url = "github:nix-community/home-manager";
-    hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
     impermanence.url = "github:nix-community/impermanence";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixosGenerators.url = "github:nix-community/nixos-generators";
     nixosHardware.url = "github:nixos/nixos-hardware";
     nur.url = "github:nix-community/nur";
     # wallpapers.url = "github:makccr/wallpapers";
-    wezterm.url = "github:wez/wezterm?submodules=1";
 
     agenix.inputs.nixpkgs.follows = "nixpkgs";
     # caps2superesc.inputs.nixpkgs.follows = "nixpkgs";
     disko.inputs.nixpkgs.follows = "nixpkgs";
     fps.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    hyprland.inputs.nixpkgs.follows = "nixpkgs";
     nixosGenerators.inputs.nixpkgs.follows = "nixpkgs";
 
     # wallpapers.flake = false;
-    wezterm.flake = false;
   };
 
   outputs = inputs @ {

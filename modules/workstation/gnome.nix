@@ -23,7 +23,6 @@ in {
   config = mkIf (cfg.enable) {
     environment = {
       gnome.excludePackages = with pkgs; [
-        gnome-photos
         gnome-tour
         cheese
         gnome-music
