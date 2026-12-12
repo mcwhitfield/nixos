@@ -24,7 +24,10 @@ in {
   config = mkIf (cfg.enable) {
     ${domain} = {
       admins.extraSettings.extraGroups = ["networkmanager"];
-      persist.directories = ["/etc/NetworkManager/system-connections"];
+      persist.directories = [
+        "/etc/NetworkManager/system-connections"
+        "/var/lib/NetworkManager"
+      ];
     };
     environment.systemPackages = [pkgs.wirelesstools];
     networking.networkmanager.enable = true;

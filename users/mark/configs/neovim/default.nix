@@ -9,35 +9,46 @@
 in {
   config = mkMerge [
     {
-      home.persistDirs = ["${config.xdg.dataHome}/nvim/lazy"];
+      home.persistDirs = [
+        "${config.xdg.dataHome}/nvim/lazy"
+        "${config.xdg.stateHome}/nvim"
+      ];
       programs.neovim = {
-        enable = false;
+        enable = true;
         defaultEditor = true;
-        initLua = "require(\"config.lazy\")";
+        initLua = ''
+          vim.g.nix_plugin_paths = {
+            lazy_nvim = "${pkgs.vimPlugins.lazy-nvim}",
+            lazyvim = "${pkgs.vimPlugins.LazyVim}",
+            blink_cmp = "${pkgs.vimPlugins.blink-cmp}",
+          }
+          require("config.lazy")
+        '';
         viAlias = true;
         vimAlias = true;
         vimdiffAlias = true;
         withNodeJs = true;
         withPython3 = true;
-        withRuby = true;
-        plugins = with pkgs.vimPlugins; [
-          LazyVim
-          lazy-nvim
-        ];
+        withRuby = false;
         extraPackages = with pkgs; [
           alejandra
+          curl
           fd
           fzf
+          gcc
+          git
+          gnumake
           lazygit
           lua-language-server
           nil
           nixd
           ripgrep
-          #rnix-lsp
+          shfmt
+          stylua
           wl-clipboard
         ];
       };
-      # _lua instead of lua so Telescope doesn't think ./lua is a project root.
+      # _lua instead of lua so pickers don't think ./lua is a project root.
       xdg.configFile."nvim/lua".source = ./_lua;
     }
     (mkIf
@@ -69,14 +80,18 @@ in {
             java
             javascript
             jq
+            jsdoc
             json
             lua
             luadoc
+            luap
             make
             markdown
             markdown_inline
             nix
+            printf
             python
+            query
             regex
             rust
             sql
@@ -84,8 +99,10 @@ in {
             starlark
             toml
             tsv
+            tsx
             typescript
             vim
+            vimdoc
             xml
             yaml
           ];

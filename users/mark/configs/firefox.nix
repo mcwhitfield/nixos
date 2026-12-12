@@ -4,7 +4,6 @@
   domain,
   config,
   osConfig,
-  nur,
   ...
 }: let
   inherit (self.lib) mkIf;
@@ -21,24 +20,34 @@
   configDir = "${config.home.homeDirectory}/.mozilla";
 in {
   config = mkIf (osConfig.${domain}.workstation.enable) {
-    home.persistDirs = [configDir];
+    home.persistDirs = [
+      configDir
+      "${config.xdg.configHome}/tor project"
+    ];
     home.packages = [pkgs.tor-browser];
     xdg.configFile."mozilla".source = mkOutOfStoreSymlink configDir;
     programs.firefox = {
       enable = true;
+      package = pkgs.firefox.override {
+        cfg.smartcardSupport = true;
+      };
       configPath = ".mozilla/firefox";
       policies = {
         AppAutoUpdate = false;
         DisableSetDesktopBackground = true;
         DisplayBookmarksToolbar = true;
         DontCheckDefaultBrowser = true;
-        EnableTrackingProtection = true;
+        EnableTrackingProtection = {
+          Value = true;
+          Cryptomining = true;
+          Fingerprinting = true;
+        };
         HardwareAcceleration = true;
         Homepage = {
           Locked = true;
           StartPage = "previous-session";
         };
-        NetworkPrediciton = true;
+        NetworkPrediction = true;
         OfferToSaveLogins = false;
       };
       profiles.mark = {
@@ -79,6 +88,8 @@ in {
           "gfx.webrender.all" = true;
           "media.ffmpeg.vaapi.enabled" = true;
           "reader.parse-on-load.force-enabled" = true;
+          "security.webauthn.webauthn" = true;
+          "security.webauthn.webauthn_enable_usbtoken" = true;
           "widget.dmabuf.force-enabled" = true;
         };
       };

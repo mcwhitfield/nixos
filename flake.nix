@@ -3,22 +3,18 @@
 
   inputs = {
     agenix.url = "github:ryantm/agenix";
-    # caps2superesc.url = "git+ssh://git@github.com/mcwhitfield/caps2superesc";
     disko.url = "github:nix-community/disko";
     flakeParts.url = "github:hercules-ci/flake-parts";
-    fps.url = "github:wamserma/flake-programs-sqlite";
     home-manager.url = "github:nix-community/home-manager";
     impermanence.url = "github:nix-community/impermanence";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
     nixosGenerators.url = "github:nix-community/nixos-generators";
     nixosHardware.url = "github:nixos/nixos-hardware";
     nur.url = "github:nix-community/nur";
     # wallpapers.url = "github:makccr/wallpapers";
 
     agenix.inputs.nixpkgs.follows = "nixpkgs";
-    # caps2superesc.inputs.nixpkgs.follows = "nixpkgs";
     disko.inputs.nixpkgs.follows = "nixpkgs";
-    fps.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nixosGenerators.inputs.nixpkgs.follows = "nixpkgs";
 

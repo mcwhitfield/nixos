@@ -21,12 +21,19 @@ in {
   };
 
   config = mkIf (cfg.enable) {
-    home.persistDirs = [config.programs.gpg.homedir];
+    home.persistDirs = [
+      config.programs.gpg.homedir
+      "${config.xdg.dataHome}/ykman"
+    ];
     programs.gpg = {
       enable = true;
       homedir = "${config.xdg.configHome}/gnupg";
       mutableKeys = false;
       mutableTrust = false;
+      # Share smartcard access through pcscd instead of exclusively claiming the USB CCID interface.
+      scdaemonSettings = {
+        disable-ccid = true;
+      };
       publicKeys = [
         {
           source = self.secrets."gpg-mark.pub";

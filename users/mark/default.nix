@@ -35,14 +35,25 @@ in {
         nix-output-monitor
         ranger
       ];
-      persistDirs = with config.xdg; [
-        "${homeDir}/.factorio"
-        "${homeDir}/.gnupg"
-        "${homeDir}/.ssh"
-        "${dataHome}/keyrings"
-        "${dataHome}/Steam" # TODO: sux
-        "${configHome}/heroic"
-      ];
+      persistDirs = with config.xdg;
+        [
+          "${homeDir}/.factorio"
+          "${homeDir}/.gnupg"
+          "${homeDir}/.pki"
+          "${homeDir}/.ssh"
+          "${dataHome}/keyrings"
+          "${dataHome}/Steam" # TODO: sux
+          "${configHome}/heroic"
+        ]
+        ++ self.lib.optionals osConfig.${domain}.workstation.enable [
+          "${homeDir}/.antigravity-ide"
+          "${homeDir}/.gemini"
+          "${configHome}/antigravity"
+          "${configHome}/Antigravity IDE"
+          "${configHome}/cpupower_gui"
+          "${configHome}/dconf"
+          "${stateHome}/wireplumber"
+        ];
     };
     programs = {
       lsd.enable = true;

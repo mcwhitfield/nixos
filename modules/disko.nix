@@ -49,6 +49,18 @@ in {
     boot.supportedFilesystems = ["zfs"];
     boot.zfs.forceImportRoot = false;
     boot.tmp.useTmpfs = true;
+    services.zfs = {
+      autoScrub.enable = true;
+      trim.enable = true;
+      autoSnapshot = {
+        enable = true;
+        frequent = 0;
+        hourly = 0;
+        daily = 7;
+        weekly = 4;
+        monthly = 3;
+      };
+    };
     disko.devices = {
       nodev."/" = {
         mountpoint = "/";

@@ -1,3 +1,8 @@
 $env.config = {
-  completions: {external: { enable: true completer: $fish_completer}
+  show_banner: false
+  completions: {
+    external: {
+      enable: true
+    }
   }
+}

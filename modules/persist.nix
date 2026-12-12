@@ -6,7 +6,7 @@
   impermanence,
   ...
 }: let
-  inherit (self.lib) mkIf mkOption types;
+  inherit (self.lib) mkIf mkOption optional types;
   inherit (self.lib.attrsets) attrByPath filterAttrs genAttrs mapAttrsToList setAttrByPath;
   configKey = [domain "persist"];
 
@@ -38,7 +38,10 @@ in {
       default = [
         "/var/log"
         "/var/lib/nixos"
+        "/var/lib/systemd/backlight"
         "/var/lib/systemd/coredump"
+        "/var/lib/systemd/rfkill"
+        "/var/lib/systemd/timers"
         "/etc/nixos"
       ];
       description = ''
@@ -133,7 +136,9 @@ in {
     mkIf (cfg.enable) {
       ${domain} = {
         disko.extraPools = [cfg.mounts.system];
-        persist.directories = opts.directories.default;
+        persist.directories =
+          opts.directories.default
+          ++ optional (config.hardware.bluetooth.enable || config.services.blueman.enable) "/var/lib/bluetooth";
         persist.files = opts.files.default;
       };
 

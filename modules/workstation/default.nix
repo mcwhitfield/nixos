@@ -21,16 +21,22 @@ in {
     };
     defaultSession = mkOption {
       type = types.str;
-      description = "Alias for `services.xerver.displayManager.defaultSession`.";
+      description = "Alias for `services.displayManager.defaultSession`.";
     };
   };
 
   config = mkIf cfg.enable {
     ${domain} = {
       networking.wifi.enable = true;
+      nix.unfreePackages = [
+        "antigravity-cli"
+        "antigravity-ide"
+        "zoom"
+      ];
     };
     environment.systemPackages = with pkgs; [
       pulseaudio
+      pavucontrol
       # libsForQt5.kmix
       pasystray
       google-drive-ocamlfuse

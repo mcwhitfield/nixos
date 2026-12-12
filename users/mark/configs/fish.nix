@@ -2,7 +2,6 @@
   self,
   config,
   pkgs,
-  fps,
   ...
 }: let
   inherit (builtins) attrValues concatStringsSep;
@@ -15,13 +14,13 @@
     (concatStringsSep "\n")
   ];
 in {
-  imports = [
-    # https://discourse.nixos.org/t/how-to-specify-programs-sqlite-for-command-not-found-from-flakes/22722
-    fps.nixosModules.programs-sqlite
-  ];
   home.packages = [pkgs.hyfetch];
+  home.persistDirs = ["${config.xdg.dataHome}/fish"];
   programs.carapace.enable = true;
-  programs.command-not-found.enable = true;
+  programs.command-not-found = {
+    enable = true;
+    dbPath = pkgs.path + "/programs.sqlite";
+  };
   programs.fish = {
     enable = true;
     interactiveShellInit = ''

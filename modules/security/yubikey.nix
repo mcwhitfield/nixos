@@ -71,6 +71,6 @@ in {
     };
 
     services.pcscd.enable = true;
-    services.udev.packages = yubiPackages;
+    services.udev.packages = yubiPackages ++ [pkgs.libfido2];
   };
 }

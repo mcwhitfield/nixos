@@ -5,7 +5,7 @@
   domain,
   ...
 }: let
-  inherit (self.lib) getName mkIf mkOption types;
+  inherit (self.lib) mkIf mkOption types;
   inherit (self.lib.attrsets) attrByPath setAttrByPath;
   configKey = [domain "steam"];
   cfg = attrByPath configKey {} config;
@@ -40,16 +40,12 @@ in {
       gst_all_1.gst-libav
       vulkan-tools
     ];
-    nixpkgs.config.allowUnfreePredicate = pkg:
-      builtins.elem (getName pkg) [
-        "antigravity-cli"
-        "antigravity-ide"
-        "steam"
-        "steam-original"
-        "steam-unwrapped"
-        "xone-dongle-firmware"
-        "steam-run"
-        "zoom"
-      ];
+    ${domain}.nix.unfreePackages = [
+      "steam"
+      "steam-original"
+      "steam-run"
+      "steam-unwrapped"
+      "xone-dongle-firmware"
+    ];
   };
 }

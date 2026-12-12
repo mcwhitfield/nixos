@@ -25,15 +25,26 @@ in {
       binfmt.emulatedSystems = ["aarch64-linux"];
       initrd.availableKernelModules = ["xhci_pci" "thunderbolt" "nvme" "usb_storage" "sd_mod"];
       kernelModules = ["kvm-intel"];
-      # https://community.frame.work/t/solved-guide-12th-gen-not-sending-xf86monbrightnessup-down/20605
-      extraModprobeConfig = ''
-        blacklist hid_sensor_hub
-      '';
+      # Use S3 deep sleep instead of s2idle to significantly reduce suspend battery drain
+      # on Framework 12th-gen Intel hardware.
+      kernelParams = ["mem_sleep_default=deep"];
     };
     hardware.enableRedistributableFirmware = true;
     hardware.cpu.intel.updateMicrocode = true;
     nixpkgs.hostPlatform = "x86_64-linux";
-    services.physlock.lockOn.suspend = true;
-    ${domain}.networking.nat.externalInterface = "wlp166s0";
+    services = {
+      fwupd.enable = true;
+      physlock.lockOn.suspend = true;
+      power-profiles-daemon.enable = true;
+      upower.enable = true;
+    };
+    ${domain} = {
+      networking.nat.externalInterface = "wlp166s0";
+      persist.directories = [
+        "/var/lib/fprint"
+        "/var/lib/fwupd"
+        "/var/lib/upower"
+      ];
+    };
   };
 }

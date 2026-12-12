@@ -4,7 +4,7 @@
   domain,
   ...
 }: let
-  inherit (self.lib) mkIf mkOption types;
+  inherit (self.lib) mkDefault mkIf mkOption types;
   inherit (self.lib.attrsets) attrByPath setAttrByPath;
   configKey = [domain "networking" "ssh"];
   cfg = attrByPath configKey {} config;
@@ -24,7 +24,8 @@ in {
       enable = true;
       authorizedKeysFiles = map toString config.${domain}.admins.publicKeys.paths;
     };
-    programs.ssh.startAgent = true;
+    # Avoid starting a second ssh-agent when Home Manager's gpg-agent provides SSH support.
+    programs.ssh.startAgent = mkDefault (!config.${domain}.home-manager.enable);
     services.openssh = {
       enable = true;
       startWhenNeeded = false;

@@ -4,7 +4,6 @@
   config,
   osConfig,
   pkgs,
-  # tokyonight,
   ...
 }: let
   inherit (builtins) concatStringsSep;
@@ -15,32 +14,43 @@ in {
     gtk = {
       enable = true;
       font = {
-        package = pkgs.font-awesome_5;
-        name = "v5";
+        package = pkgs.noto-fonts;
+        name = "Noto Sans 10";
       };
-      # iconTheme = {
-      #   package = pkgs.tokyo-night-gtk;
-      #   name = "dark";
-      # };
-      # theme = {
-      #   package = pkgs.tokyo-night-gtk;
-      #   name = "dark-b";
-      # };
+      iconTheme = {
+        package = pkgs.adwaita-icon-theme;
+        name = "Adwaita";
+      };
+      theme = {
+        package = pkgs.tokyonight-gtk-theme;
+        name = "Tokyonight-Dark";
+      };
+      gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
+      gtk4 = {
+        theme = null;
+        extraConfig.gtk-application-prefer-dark-theme = true;
+      };
     };
     home.keyboard.options = [];
     home.packages = flatten (with pkgs; [
       brightnessctl
+      font-awesome
+      networkmanagerapplet
       pamixer
       qt6.qtwayland
-      # xdg-desktop-portal-hyprland
     ]);
     programs = {
       wofi.enable = true;
     };
     services = {
+      blueman-applet.enable = osConfig.services.blueman.enable;
       dunst.enable = true;
+      hyprpolkitagent.enable = true;
+      network-manager-applet.enable = osConfig.${domain}.networking.wifi.enable;
       playerctld.enable = true;
     };
+    # Pass --indicator to nm-applet so it renders in Waybar's StatusNotifierItem tray.
+    xsession.preferStatusNotifierItems = true;
     wayland.windowManager.hyprland = {
       enable = true;
       package = null;
@@ -50,11 +60,6 @@ in {
       xwayland.enable = true;
       extraLuaFiles.base.content = runtimePath config ./base.lua;
       settings.config.input.kb_options = concatStringsSep "," config.home.keyboard.options;
-    };
-
-    xdg.configFile = {
-      # "gtk-3.0".source = "${tokyonight}/.config/gtk-3.0";
-      # "wofi".source = "${tokyonight}/.config/wofi";
     };
   };
 }

@@ -25,16 +25,8 @@ hl.monitor({
 
 local terminal = "wezterm"
 local browser = "firefox"
-local fileManager = "ranger"
+local fileManager = terminal .. " start -- ranger"
 local menu = "wofi --show drun"
-
--------------------
----- AUTOSTART ----
--------------------
-
-hl.on("hyprland.start", function()
-  hl.exec_cmd("~/state/nix/profiles/profile/libexec/polkit-kde-authentication-agent-1")
-end)
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -132,7 +124,8 @@ hl.on("workspace.created", function(workspace)
     hl.exec_cmd(terminal .. " && " .. terminal)
     hl.exec_cmd(browser)
   elseif workspace.id == 10 or workspace.name == "0" then
-    hl.exec_cmd(terminal .. ' -c "develop nixos && $EDITOR" && ' .. terminal .. ' -c "develop nixos"')
+    hl.exec_cmd(terminal .. ' start -- fish -c "develop nixos; and $EDITOR"')
+    hl.exec_cmd(terminal .. ' start -- fish -c "develop nixos"')
   end
 end)
 
