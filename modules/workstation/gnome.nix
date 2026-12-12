@@ -47,6 +47,6 @@ in {
     };
 
     services.gnome.gcr-ssh-agent.enable = false;
-    services.xserver.desktopManager.gnome.enable = true;
+    services.desktopManager.gnome.enable = true;
   };
 }

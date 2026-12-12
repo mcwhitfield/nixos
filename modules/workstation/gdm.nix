@@ -20,7 +20,7 @@ in {
   };
 
   config = mkIf (cfg.enable) {
-    services.xserver.displayManager.gdm = {
+    services.displayManager.gdm = {
       enable = true;
       banner = config.networking.fqdn;
     };

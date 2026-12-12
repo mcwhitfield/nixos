@@ -7,7 +7,7 @@
   ...
 }: {
   config = self.lib.mkIf (osConfig.${domain}.workstation.enable) {
-    programs.wpaperd = {
+    services.wpaperd = {
       enable = false;
       settings = {
         default = {
@@ -23,7 +23,7 @@
       };
       Service = {
         Type = "exec";
-        ExecStart = "${self.lib.getExe config.programs.wpaperd.package} --no-daemon";
+        ExecStart = "${self.lib.getExe config.services.wpaperd.package} --no-daemon";
       };
       Install.WantedBy = ["graphical-session.target"];
     };

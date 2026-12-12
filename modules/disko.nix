@@ -47,6 +47,7 @@ in {
 
   config = mkIf (cfg.enable) {
     boot.supportedFilesystems = ["zfs"];
+    boot.zfs.forceImportRoot = false;
     boot.tmp.useTmpfs = true;
     disko.devices = {
       nodev."/" = {

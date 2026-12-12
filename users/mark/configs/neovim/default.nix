@@ -13,7 +13,7 @@ in {
       programs.neovim = {
         enable = false;
         defaultEditor = true;
-        extraLuaConfig = "require(\"config.lazy\")";
+        initLua = "require(\"config.lazy\")";
         viAlias = true;
         vimAlias = true;
         vimdiffAlias = true;

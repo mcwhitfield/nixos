@@ -38,16 +38,16 @@ in {
       gst_all_1.gst-plugins-ugly
       # Plugins to reuse ffmpeg to play almost every video format
       gst_all_1.gst-libav
-      # Support the Video Audio (Hardware) Acceleration API
-      gst_all_1.gst-vaapi
       vulkan-tools
     ];
     nixpkgs.config.allowUnfreePredicate = pkg:
       builtins.elem (getName pkg) [
+        "antigravity-cli"
+        "antigravity-ide"
         "steam"
         "steam-original"
         "steam-unwrapped"
-        "xow_dongle-firmware"
+        "xone-dongle-firmware"
         "steam-run"
         "zoom"
       ];

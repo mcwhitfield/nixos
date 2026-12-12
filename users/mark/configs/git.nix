@@ -1,8 +1,11 @@
 {config, ...}: {
+  programs.difftastic = {
+    enable = true;
+    git.enable = true;
+  };
   programs.git = {
     enable = true;
-    difftastic.enable = true;
-    extraConfig = {
+    settings = {
       init.defaultBranch = "main";
       user = {
         name = "Mark Whitfield";

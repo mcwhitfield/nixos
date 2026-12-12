@@ -1,12 +1,15 @@
 {...}: {
   programs.ssh = {
     enable = true;
-    addKeysToAgent = "yes";
-    forwardAgent = true;
-    matchBlocks = {
+    enableDefaultConfig = false;
+    settings = {
+      "*" = {
+        AddKeysToAgent = "yes";
+        ForwardAgent = true;
+      };
       "git.github.com" = {
-        hostname = "github.com";
-        user = "git";
+        Hostname = "github.com";
+        User = "git";
       };
     };
   };

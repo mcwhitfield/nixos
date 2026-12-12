@@ -20,15 +20,13 @@
   # };
   configDir = "${config.home.homeDirectory}/.mozilla";
 in {
-  imports = [
-    nur.modules.homeManager.default
-  ];
   config = mkIf (osConfig.${domain}.workstation.enable) {
     home.persistDirs = [configDir];
     home.packages = [pkgs.tor-browser];
     xdg.configFile."mozilla".source = mkOutOfStoreSymlink configDir;
     programs.firefox = {
       enable = true;
+      configPath = ".mozilla/firefox";
       policies = {
         AppAutoUpdate = false;
         DisableSetDesktopBackground = true;
@@ -44,13 +42,16 @@ in {
         OfferToSaveLogins = false;
       };
       profiles.mark = {
-        bookmarks = [
-          {
-            name = "GMail";
-            keyword = "m";
-            url = "https://mail.google.com";
-          }
-        ];
+        bookmarks = {
+          force = true;
+          settings = [
+            {
+              name = "GMail";
+              keyword = "m";
+              url = "https://mail.google.com";
+            }
+          ];
+        };
 
         id = 0;
 
@@ -59,13 +60,13 @@ in {
         # extensions = builtins.attrValues extensions;
 
         search = {
-          default = "DuckDuckGo";
+          default = "ddg";
           force = true;
           engines = {
-            Bing.metaData.hidden = true;
-            eBay.metaData.hidden = true;
-            Google.metaData.alias = "g";
-            "Wikipedia (en)".metaData.alias = "wiki";
+            bing.metaData.hidden = true;
+            ebay.metaData.hidden = true;
+            google.metaData.alias = "g";
+            wikipedia.metaData.alias = "wiki";
 
             Gmail = {
               urls = [{template = "https://mail.google.com/#search/{searchTerms}";}];

@@ -38,7 +38,7 @@ in {
       enable = true;
       enableFishIntegration = true;
       enableSshSupport = true;
-      pinentryPackage = pkgs.pinentry-qt;
+      pinentry.package = pkgs.pinentry-qt;
       sshKeys = ["58794282C1DB5CE484DC83336CDC1065109E9D2B"];
     };
   };

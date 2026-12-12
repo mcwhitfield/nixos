@@ -8,7 +8,7 @@ in {
     desktop
     documents
     download
-    extraConfig.XDG_GAMES_DIR
+    extraConfig.GAMES
     music
     pictures
     publicShare
@@ -25,11 +25,12 @@ in {
     userDirs = {
       enable = true;
       createDirectories = true;
+      setSessionVariables = true;
 
       desktop = "${homeDir}/desktop";
       documents = "${homeDir}/documents";
       download = "${homeDir}/download";
-      extraConfig.XDG_GAMES_DIR = "${homeDir}/games";
+      extraConfig.GAMES = "${homeDir}/games";
       music = "${homeDir}/music";
       pictures = "${homeDir}/pictures";
       publicShare = "${homeDir}/public";

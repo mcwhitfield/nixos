@@ -37,8 +37,9 @@ in {
       texliveFull
       texmaker
       antigravity-cli
+      antigravity-ide-fhs
     ];
-    hardware.pulseaudio.enable = false;
+    services.pulseaudio.enable = false;
     programs.zoom-us.enable = true;
     security.rtkit.enable = true;
     security.pam.loginLimits = [

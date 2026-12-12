@@ -14,9 +14,9 @@
       librsvg
       jq
       mediainfo
-      poppler_utils
+      poppler-utils
       ranger
-      transmission_3-gtk
+      transmission_4-gtk
       w3m
     ];
   };
