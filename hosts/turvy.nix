@@ -34,7 +34,10 @@
 
   ${domain} = {
     boot.systemd-boot.enable = true;
-    disko.disk = "/dev/disk/by-id/nvme-WDS200T1X0E-00AFY0_21213D800491";
+    disko = {
+      disk = "/dev/disk/by-id/nvme-WDS200T1X0E-00AFY0_21213D800491";
+      tmpfs.maxSize = "16G";
+    };
     hardware.framework-12.enable = true;
     steam.enable = true;
     workstation = {

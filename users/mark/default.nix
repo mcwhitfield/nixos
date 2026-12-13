@@ -41,6 +41,9 @@ in {
           "${homeDir}/.gnupg"
           "${homeDir}/.pki"
           "${homeDir}/.ssh"
+          "${homeDir}/.steam"
+          "${cacheHome}/mesa_shader_cache"
+          "${cacheHome}/mesa_shader_cache_db"
           "${dataHome}/keyrings"
           "${dataHome}/Steam" # TODO: sux
           "${configHome}/heroic"

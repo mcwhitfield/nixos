@@ -23,6 +23,7 @@ in {
   config = mkIf (cfg.enable) {
     boot = {
       binfmt.emulatedSystems = ["aarch64-linux"];
+      extraModprobeConfig = "options iwlwifi disable_11ax=1 bt_coex_active=0";
       initrd.availableKernelModules = ["xhci_pci" "thunderbolt" "nvme" "usb_storage" "sd_mod"];
       kernelModules = ["kvm-intel"];
       # Use S3 deep sleep instead of s2idle to significantly reduce suspend battery drain

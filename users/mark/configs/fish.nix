@@ -1,19 +1,8 @@
 {
-  self,
   config,
   pkgs,
   ...
-}: let
-  inherit (builtins) attrValues concatStringsSep;
-  inherit (self.lib.attrsets) mapAttrs;
-  inherit (self.lib.trivial) pipe;
-  envVars = pipe config.home.sessionVariables [
-    (mapAttrs
-      (k: v: "set -g ${k} \"${v}\""))
-    attrValues
-    (concatStringsSep "\n")
-  ];
-in {
+}: {
   home.packages = [pkgs.hyfetch];
   home.persistDirs = ["${config.xdg.dataHome}/fish"];
   programs.carapace.enable = true;
@@ -24,7 +13,6 @@ in {
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
-      ${envVars}
       neowofetch
     '';
     shellAliases = {

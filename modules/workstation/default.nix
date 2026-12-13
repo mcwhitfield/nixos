@@ -46,6 +46,7 @@ in {
       antigravity-ide-fhs
     ];
     services.pulseaudio.enable = false;
+    programs.nix-ld.enable = true;
     programs.zoom-us.enable = true;
     security.rtkit.enable = true;
     security.pam.loginLimits = [
